@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    main{
+        text-align: center;
+    }
+    form {
+        border: 1px solid;
+        width: 300px;
+        padding: .5rem;
+        border-radius: .5rem;
+        margin: 3rem auto;
+        text-align: center;
+    }
+
+    input {
+        padding: .4rem;
+        border-radius: .4rem;
+        font-size: 1rem;
+        display: block;
+        margin: .4rem auto;
+
+    }
+
+    button {
+        display: block;
+        margin: 2rem auto;
+        cursor: pointer;
+    }
+
+    .error {
+        display: none;
+        color: red;
+    }
+</style>
+
+<body> 
+    <main>
+         <h1>contact page</h1>
+        <form action="">
+            <h2>sing up</h2>
+            <input type="text" placeholder="enter your name" id="name">
+
+            <small class="error" id="nameError"></small>
+            <br> <br>
+            <input type="email" placeholder="enter your email" id="email">
+
+            <small class="error" id="emailError"></small>
+            <br><br>
+
+            <input type="password" placeholder="enter your password" id="password">
+            <small class="error" id="passwordError"></small>
+            <button type="submit">submit</button>
+        </form>
+    </main>
+    <script>
+        const form = document.querySelector("form");
+        const nameInput = document.querySelector("#name");
+        const emailInput = document.querySelector("#email");
+        const password = document.querySelector("#password")
+        //errorElements
+        const nameError = document.querySelector("#nameError")
+        const emailError = document.querySelector("#emailError");
+        const passwordError = document.querySelector("#passwordError");
+
+        //validate name
+        function validateName(name) {
+            const rgex = /^[A-Za-z]{4,}$/;
+            return rgex.test(name);
+        };
+        //validate email
+        function validateEmail(email) {
+            const rgx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return rgx.test(email)
+        };
+        // validate password
+        function validatePassword(password) {
+            const rgx = /^(?=.*[0-9]+)(?=.*[A-Za-z]+)(?=.*[#%&!$]+)[0-9A-Za-z#$%&!]{8,}$/;
+            return rgx.test(password);
+        }
+        function showError(errorInput, errorElement, msg) {
+            errorElement.style.display = "block";
+            errorElement.classList.add("error");
+            errorInput.style.borderColor = "red";
+            errorElement.textContent = msg;
+        };
+        function hideError(errorInput, errorElement) {
+            errorElement.style.display = "none";
+            // errorElement.classList.remove('error')
+            errorInput.style.borderColor = "green";
+
+
+        };
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let isValid = true;
+            //validate name
+            if (!validateName(nameInput.value)) {
+                showError(nameInput, nameError, 'invalid name');
+                isValid = false
+            } else {
+                hideError(nameInput, nameError)
+            }
+            //validate Email
+            if (!validateEmail(emailInput.value)) {
+                showError(emailInput, emailError, 'invalid email')
+                isValid = false;
+            } else {
+                hideError(emailInput, emailError);
+            };
+            // validet password
+            if (!validatePassword(password.value)) {
+                showError(password, passwordError, 'invalid password')
+                isValid = false;
+            } else {
+                hideError(password, passwordError);
+            };
+        })
+    </script>
+
+</body>
+
+</html>
